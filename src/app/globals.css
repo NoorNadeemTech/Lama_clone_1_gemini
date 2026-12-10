@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-outfit), "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-tenor), "Tenor Sans", Georgia, serif;
+  --font-display: var(--font-tenor), "Tenor Sans", Georgia, serif;
+
+  --color-lama-bg: #ffffff;
+  --color-lama-surface: #f6f6f4;
+  --color-lama-ink: #000000;
+  --color-lama-charcoal: #111111;
+  --color-lama-muted: #595955;
+  --color-lama-border: #e8e8e1;
+  --color-lama-whatsapp: #25d366;
+}
+
+:root {
+  --bg: #ffffff;
+  --fg: #000000;
+  --cta-bg: #111111;
+  --border-subtle: #e8e8e1;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+body {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: var(--font-outfit), "Outfit", sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-editorial {
+  font-family: var(--font-tenor), "Tenor Sans", Georgia, serif;
+  font-weight: 400;
+}
+
+/* Strict 0-radius editorial button primitives */
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
+  border-radius: 0px;
+  padding: 12px 22px;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+  cursor: pointer;
+}
+
+.btn-solid:hover:not(:disabled) {
+  background-color: #000000;
+  opacity: 0.9;
+}
+
+.btn-solid:disabled {
+  background-color: #e8e8e1;
+  border-color: #e8e8e1;
+  color: #777772;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #111111;
+  border-radius: 0px;
+  padding: 12px 22px;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease;
+  cursor: pointer;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+.btn-outline:disabled {
+  border-color: #d6d6ce;
+  color: #8b8b84;
+  cursor: not-allowed;
+}
+
+/* Underlined hero CTA link */
+.hero-cta-link {
+  position: relative;
+  display: inline-block;
+  color: #ffffff;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.92);
+  transition: opacity 200ms ease, border-color 200ms ease;
+}
+
+.hero-cta-link:hover {
+  opacity: 0.78;
+}
+
+/* Diagonal strike-through for unavailable size buttons */
+.size-unavailable {
+  position: relative;
+  color: #9e9e97;
+  border-color: #e8e8e1;
+  background-color: #fafaf8;
+  overflow: hidden;
+  cursor: not-allowed;
+}
+
+.size-unavailable::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top left,
+    transparent calc(50% - 0.5px),
+    #b7b7ae calc(50% - 0.5px),
+    #b7b7ae calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+  pointer-events: none;
+}
+
+/* Subtle hide scrollbar for horizontal pill rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out forwards;
+}
+
+.animate-slide-right {
+  animation: slideInRight 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 180ms ease-out forwards;
+}
